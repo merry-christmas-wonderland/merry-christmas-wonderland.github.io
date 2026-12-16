@@ -1,4 +1,5 @@
 import { bindText } from '../i18n/index.js';
+import { openConstellation } from '../interactions/constellation.js';
 import { connectWishForm } from '../interactions/wishForm.js';
 import gsap from 'gsap';
 import { GIFTS } from '../config/gifts.js';
@@ -174,6 +175,14 @@ export function startFallback({ reason = '' } = {}) {
       wishButton.addEventListener('click', () => { form.reset(); panel.hidden = false; document.getElementById('wishInput').focus(); }, { signal: ac.signal });
       window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !form.busy) closeWish(); }, { signal: ac.signal });
       row.appendChild(wishButton);
+      const skyButton = document.createElement('button');
+      skyButton.type = 'button';
+      skyButton.className = 'btn-ghost';
+      skyButton.setAttribute('aria-haspopup', 'dialog');
+      skyButton.setAttribute('aria-controls', 'constellationDialog');
+      bindText(skyButton, 'Wish Sky');
+      skyButton.addEventListener('click', () => openConstellation(), { signal: ac.signal });
+      row.appendChild(skyButton);
       document.body.appendChild(row);
     },
     { signal: ac.signal }

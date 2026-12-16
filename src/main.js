@@ -1,4 +1,6 @@
 import './style.css';
+import './interactions/constellation.css';
+import { openConstellation } from './interactions/constellation.js';
 import { initLanguage } from './i18n/index.js';
 import * as THREE from 'three';
 import gsap from 'gsap';
@@ -426,6 +428,10 @@ async function boot() {
       ui.closeLights();
       audio.play('click');
       if (action === 'wish') wishes.show();
+      else if (action === 'constellation') {
+        app.setMode('constellation');
+        openConstellation(() => app.setMode('explore'));
+      }
       else if (action === 'presents') presents.tour();
       else if (action === 'globe') openGlobe();
       else if (action === 'finale') finale.start();

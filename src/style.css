@@ -1378,6 +1378,9 @@ html[lang='ko'] .intro__title, html[lang='ko'] .finale__title,
 html[lang='ko'] .wish__title, html[lang='ko'] .greeting__title {
   font-style: normal; line-height: 1.35; letter-spacing: -0.045em;
 }
+html[lang='ko'] .intro__title {
+  font-size: clamp(32px, 4.5vw, 65px);
+}
 html[lang='ko'] .eyebrow, html[lang='ko'] .btn-enter,
 html[lang='ko'] .dock button, html[lang='ko'] .card__kicker { letter-spacing: 0; }
 .language-toggle {

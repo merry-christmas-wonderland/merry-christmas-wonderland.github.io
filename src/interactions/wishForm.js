@@ -6,6 +6,7 @@ export function connectWishForm({ onSaved, onCancel, signal, onAnimationError })
   const form = document.getElementById('wishForm');
   const input = document.getElementById('wishInput');
   const nickname = document.getElementById('wishNickname');
+  const share = document.getElementById('wishShare');
   const status = document.getElementById('wishStatus');
   const submit = form.querySelector('button[type="submit"]');
   const cancel = document.getElementById('wishCancel');
@@ -14,6 +15,7 @@ export function connectWishForm({ onSaved, onCancel, signal, onAnimationError })
   function lock(value) {
     busy = value;
     submit.disabled = cancel.disabled = input.readOnly = nickname.readOnly = value;
+    share.disabled = value;
     form.setAttribute('aria-busy', String(value));
   }
   form.addEventListener('submit', async (event) => {
@@ -23,7 +25,7 @@ export function connectWishForm({ onSaved, onCancel, signal, onAnimationError })
     if (!wish) { bindText(status, 'Please write a wish (up to 80 characters).'); input.focus(); return; }
     lock(true);
     bindText(status, 'Sending your wish…');
-    try { await saveSharedWish(nickname.value, wish); }
+    try { await saveSharedWish(nickname.value, wish, share.checked); }
     catch (error) { bindText(status, error.message); lock(false); return; }
     bindText(status, '');
     try { await onSaved(wish); }
