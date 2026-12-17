@@ -1412,3 +1412,20 @@ html[lang='ko'] .dock button, html[lang='ko'] .card__kicker { letter-spacing: 0;
 }
 @media (max-height: 680px) { .wish { justify-content: flex-start; } .wish__star { width: 58px; height: 58px; margin-bottom: 10px; } }
 .fallback-note { top: calc(66px + var(--safe-t)); }
+
+/* ---------- Creator Credit ---------- */
+.intro__credit {
+  position: absolute;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: rgba(232, 200, 138, 0.65);
+  pointer-events: none;
+}
