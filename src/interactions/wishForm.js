@@ -22,7 +22,11 @@ export function connectWishForm({ onSaved, onCancel, signal, onAnimationError })
     event.preventDefault();
     if (busy) return;
     const wish = input.value.trim();
-    if (!wish) { bindText(status, 'Please write a wish (up to 80 characters).'); input.focus(); return; }
+    if (!wish) {
+      bindText(status, 'Please write a wish.');
+      input.focus();
+      return;
+    }
     lock(true);
     bindText(status, 'Sending your wish…');
     try { await saveSharedWish(nickname.value, wish, share.checked); }

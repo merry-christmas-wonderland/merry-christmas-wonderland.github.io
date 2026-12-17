@@ -4,7 +4,7 @@ import { getLanguage } from '../i18n/index.js';
 export async function saveSharedWish(nickname, wish, sharePublicly = false) {
   nickname = nickname.trim();
   wish = wish.trim();
-  if (!wish || wish.length > 80) throw new Error('Please write a wish (up to 80 characters).');
+  if (!wish) throw new Error('Please write a wish.');
   if (nickname.length > 24) throw new Error('Please keep your nickname within 24 characters.');
   if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_')) {
     throw new Error('The wish mailbox is not connected yet. Please try again later.');

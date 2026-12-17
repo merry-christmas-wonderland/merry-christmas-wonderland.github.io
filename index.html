@@ -143,7 +143,15 @@
         <label for="wishNickname" data-i18n>Nickname (optional)</label>
         <input id="wishNickname" type="text" maxlength="24" placeholder="e.g. Snowflake" aria-label="Your nickname" data-i18n-attrs="placeholder aria-label" />
         <label for="wishInput" data-i18n>Your Christmas wish</label>
-        <input id="wishInput" type="text" maxlength="80" placeholder="I wish for…" aria-label="Your Christmas wish" data-i18n-attrs="placeholder aria-label" required />
+        <textarea
+          id="wishInput"
+          rows="3"
+          wrap="soft"
+          placeholder="I wish for…"
+          aria-label="Your Christmas wish"
+          data-i18n-attrs="placeholder aria-label"
+          required
+        ></textarea>
         <label class="wish__share" for="wishShare">
           <input id="wishShare" type="checkbox" />
           <span data-i18n>Let my wish become a star everyone can see</span>

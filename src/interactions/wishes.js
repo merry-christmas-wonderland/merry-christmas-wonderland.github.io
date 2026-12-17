@@ -120,9 +120,45 @@ export function createWishes(app) {
     octx.textBaseline = 'middle';
     octx.fillStyle = '#fff';
     const padL = parseFloat(cs.paddingLeft) || 0;
-    const tw = octx.measureText(text).width;
-    const align = cs.textAlign === 'center' ? (inRect.width - tw) / 2 : padL;
-    octx.fillText(text, align, inRect.height / 2);
+    const padR = parseFloat(cs.paddingRight) || 0;
+    const padT = parseFloat(cs.paddingTop) || 0;
+
+    const maxWidth = Math.max(
+      1,
+      off.width - padL - padR
+    );
+
+    const lineHeight =
+      parseFloat(cs.lineHeight) || 24;
+
+    octx.textBaseline = 'top';
+
+    let line = '';
+    let y = padT;
+
+    // Limit only the visual particle preview,
+    // not the wish submitted to the database.
+    const preview = text.slice(0, 1200);
+
+    for (const char of preview) {
+      if (
+        char === '\n' ||
+        octx.measureText(line + char).width > maxWidth
+      ) {
+        octx.fillText(line, padL, y);
+        y += lineHeight;
+        line = '';
+
+        if (y >= off.height) break;
+        if (char === '\n') continue;
+      }
+
+      line += char;
+    }
+
+    if (line && y < off.height) {
+      octx.fillText(line, padL, y);
+    }
     const data = octx.getImageData(0, 0, off.width, off.height).data;
     const pts = [];
     const step = 2;
